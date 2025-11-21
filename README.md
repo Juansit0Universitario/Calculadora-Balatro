@@ -1,30 +1,30 @@
-# 🎮 BALATRO MATRIX CALCULATOR
+# BALATRO MATRIX CALCULATOR
 
 Una calculadora completa de matrices y vectores con interfaz gráfica moderna estilo gaming/retro usando Python y CustomTkinter. Inspirada en la estética visual del juego Balatro.
 
-## ✨ Características Principales
+## Características Principales
 
-### 🧮 Operaciones con Matrices
+### Operaciones con Matrices
 - **Suma de matrices** con validación de dimensiones
 - **Multiplicación de matrices** con validación de compatibilidad
 - **Visualización interactiva** con entrada de datos en grillas
 - **Animaciones suaves** para mostrar resultados
 - **Validación automática** de tipos de datos
 
-### 🔢 Sistemas de Ecuaciones Lineales
+### Sistemas de Ecuaciones Lineales
 - **Método de Cramer** con cálculo de determinantes
 - **Método de Matriz Inversa** con validación de existencia
 - **Visualización paso a paso** de los procedimientos
 - **Validación de sistemas cuadrados**
 - **Verificación de resultados** con cálculo de errores
 
-### 📐 Operaciones con Vectores
+### Operaciones con Vectores
 - **Suma de vectores** (polar → rectangular → resultado)
 - **Producto punto** con cálculo del ángulo entre vectores
 - **Producto cruz** en 3D con dirección y magnitud
 - **Conversión automática** entre coordenadas polares y rectangulares
 
-### 🎨 Diseño Gaming/Retro
+### Diseño Gaming/Retro
 - **Paleta de colores** inspirada en Balatro:
   - Fondo principal: `#1a1f2e` (azul oscuro profundo)
   - Acentos: `#0099ff` (azul), `#ff9900` (naranja), `#ff3333` (rojo), `#33cc99` (verde)
@@ -33,7 +33,7 @@ Una calculadora completa de matrices y vectores con interfaz gráfica moderna es
 - **Botones estilo gaming** con bordes neón y sombras
 - **Diseño responsivo** y moderno
 
-## 🚀 Instalación
+## Instalación
 
 ### Requisitos Previos
 - Python 3.9 o superior
@@ -80,7 +80,7 @@ BalatroCalc/
 └── README.md               # Este archivo
 ```
 
-## 🎯 Cómo Usar
+## Cómo Usar
 
 ### 1. Operaciones con Matrices
 1. Selecciona "MATRICES" en el menú lateral
@@ -106,7 +106,7 @@ BalatroCalc/
    - **PRODUCTO PUNTO**: Producto escalar y ángulo entre vectores
    - **PRODUCTO CRUZ**: Vector resultante en 3D
 
-## 🔧 API REST
+## API REST
 
 La aplicación incluye una API REST completa para integración con otros servicios:
 
@@ -135,7 +135,7 @@ curl -X POST http://localhost:5000/api/matrix/add \
   }'
 ```
 
-## 🚀 Deployment
+## Deployment
 
 ### Vercel (Recomendado)
 1. Conecta tu repositorio de GitHub a Vercel
@@ -154,7 +154,7 @@ python index.py
 pyinstaller --onefile --windowed frontend/main.py
 ```
 
-## 🎨 Personalización
+## Personalización
 
 ### Colores
 Edita `self.colors` en `frontend/main.py`:
@@ -185,7 +185,7 @@ self.fonts = {
 }
 ```
 
-## 🐛 Solución de Problemas
+## Solución de Problemas
 
 ### Error: "No se encuentra customtkinter"
 ```bash
@@ -202,7 +202,7 @@ pip install numpy --upgrade
 - Verifica que todas las dependencias estén instaladas
 - Intenta ejecutar desde el directorio principal del proyecto
 
-## 🤝 Contribuir
+## Contribuir
 
 1. Fork el proyecto
 2. Crea una rama para tu feature (`git checkout -b feature/AmazingFeature`)
@@ -210,17 +210,17 @@ pip install numpy --upgrade
 4. Push a la rama (`git push origin feature/AmazingFeature`)
 5. Abre un Pull Request
 
-## 📝 Licencia
+## Licencia
 
 Este proyecto está bajo la Licencia MIT - ver el archivo [LICENSE](LICENSE) para detalles.
 
-## 🙏 Agradecimientos
+## Agradecimientos
 
 - Inspirado en el juego [Balatro](https://www.playbalatro.com/)
 - Desarrollado con [CustomTkinter](https://github.com/TomSchimansky/CustomTkinter)
 - Cálculos matemáticos con [NumPy](https://numpy.org/)
 
-## 📞 Contacto
+## Contacto
 
 **Juansito** - [@juansito](https://github.com/juansito)
 
@@ -228,4 +228,4 @@ Project Link: [https://github.com/juansito/balatro-matrix-calculator](https://gi
 
 ---
 
-⭐ Si te gusta este proyecto, ¡no olvides darle una estrella!
+Si te gusta este proyecto, ¡no olvides darle una estrella!
