@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BALATRO Matrix Calculator - Web Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Consolas', 'Courier New', monospace;
+            background: linear-gradient(135deg, #1a1f2e 0%, #2d3548 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .title {
+            font-size: 3rem;
+            font-weight: bold;
+            text-shadow: 0 0 20px #0099ff;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #0099ff, #ff9900);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #b0b8c8;
+            margin-bottom: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: rgba(45, 53, 72, 0.9);
+            border: 2px solid #0099ff;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 153, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 153, 255, 0.5);
+        }
+
+        .card h2 {
+            color: #0099ff;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            text-align: center;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #b0b8c8;
+            font-size: 0.9rem;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            background: #1a1f2e;
+            border: 2px solid #4a5568;
+            border-radius: 10px;
+            color: #ffffff;
+            font-family: 'Consolas', monospace;
+            font-size: 0.9rem;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #0099ff;
+            box-shadow: 0 0 15px rgba(0, 153, 255, 0.5);
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .button {
+            background: linear-gradient(45deg, #0099ff, #0066cc);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 12px;
+            color: white;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 153, 255, 0.4);
+        }
+
+        .button:active {
+            transform: translateY(0);
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(26, 31, 46, 0.8);
+            border-radius: 10px;
+            border: 1px solid #0099ff;
+            font-family: 'Consolas', monospace;
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .error {
+            border-color: #ff3333;
+            background: rgba(255, 51, 51, 0.1);
+        }
+
+        .success {
+            border-color: #33cc99;
+            background: rgba(51, 204, 153, 0.1);
+        }
+
+        .loading {
+            text-align: center;
+            color: #0099ff;
+            font-style: italic;
+        }
+
+        .api-info {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(0, 153, 255, 0.1);
+            border-radius: 10px;
+            border: 1px solid #0099ff;
+        }
+
+        .api-endpoints {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .endpoint {
+            background: rgba(0, 153, 255, 0.2);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            border: 1px solid rgba(0, 153, 255, 0.5);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            
+            .title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1 class="title">🎮 BALATRO MATRIX CALCULATOR</h1>
+        <p class="subtitle">Calculadora de Matrices y Vectores con Estilo Gaming</p>
+    </div>
+
+    <div class="container">
+        <!-- Matrix Operations -->
+        <div class="card">
+            <h2>🧮 Operaciones con Matrices</h2>
+            <div class="input-group">
+                <label>Matriz A (JSON format):</label>
+                <textarea id="matrixA">[[1, 2], [3, 4]]</textarea>
+            </div>
+            <div class="input-group">
+                <label>Matriz B (JSON format):</label>
+                <textarea id="matrixB">[[5, 6], [7, 8]]</textarea>
+            </div>
+            <button class="button" onclick="addMatrices()">➕ Sumar Matrices</button>
+            <button class="button" onclick="multiplyMatrices()">✖️ Multiplicar Matrices</button>
+            <div id="matrixResult" class="result" style="display: none;"></div>
+        </div>
+
+        <!-- Vector Operations -->
+        <div class="card">
+            <h2>📐 Operaciones con Vectores</h2>
+            <div class="input-group">
+                <label>Vector 1 - Magnitud:</label>
+                <input type="number" id="v1Mag" value="5" step="0.1">
+            </div>
+            <div class="input-group">
+                <label>Vector 1 - Ángulo (grados):</label>
+                <input type="number" id="v1Ang" value="30" step="0.1">
+            </div>
+            <div class="input-group">
+                <label>Vector 2 - Magnitud:</label>
+                <input type="number" id="v2Mag" value="3" step="0.1">
+            </div>
+            <div class="input-group">
+                <label>Vector 2 - Ángulo (grados):</label>
+                <input type="number" id="v2Ang" value="60" step="0.1">
+            </div>
+            <button class="button" onclick="addVectors()">➕ Sumar Vectores</button>
+            <button class="button" onclick="dotProduct()">⚫ Producto Punto</button>
+            <div id="vectorResult" class="result" style="display: none;"></div>
+        </div>
+
+        <!-- Linear Systems -->
+        <div class="card">
+            <h2>🔢 Sistema de Ecuaciones</h2>
+            <div class="input-group">
+                <label>Matriz A (coeficientes):</label>
+                <textarea id="systemA">[[2, 1], [1, -1]]</textarea>
+            </div>
+            <div class="input-group">
+                <label>Vector b (constantes):</label>
+                <textarea id="systemB">[5, 1]</textarea>
+            </div>
+            <button class="button" onclick="solveCramer()">🔍 Método de Cramer</button>
+            <button class="button" onclick="solveInverse()">⚡ Matriz Inversa</button>
+            <div id="systemResult" class="result" style="display: none;"></div>
+        </div>
+
+        <!-- API Information -->
+        <div class="card">
+            <h2>🌐 API REST</h2>
+            <p>Esta calculadora incluye una API REST completa para integración con otros servicios.</p>
+            <div class="api-info">
+                <p><strong>Endpoints disponibles:</strong></p>
+                <div class="api-endpoints">
+                    <div class="endpoint">POST /api/matrix/add</div>
+                    <div class="endpoint">POST /api/matrix/multiply</div>
+                    <div class="endpoint">POST /api/vector/add</div>
+                    <div class="endpoint">POST /api/vector/dot</div>
+                    <div class="endpoint">POST /api/system/cramer</div>
+                    <div class="endpoint">POST /api/system/inverse</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:8080';
+
+        function showLoading(elementId) {
+            const element = document.getElementById(elementId);
+            element.style.display = 'block';
+            element.className = 'result loading';
+            element.textContent = '⏳ Calculando...';
+        }
+
+        function showResult(elementId, data, isError = false) {
+            const element = document.getElementById(elementId);
+            element.style.display = 'block';
+            element.className = isError ? 'result error' : 'result success';
+            element.textContent = typeof data === 'string' ? data : JSON.stringify(data, null, 2);
+        }
+
+        async function makeRequest(endpoint, data, resultElementId) {
+            showLoading(resultElementId);
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+                
+                if (!response.ok) {
+                    throw new Error(result.error || 'Error en la operación');
+                }
+                
+                showResult(resultElementId, result);
+            } catch (error) {
+                showResult(resultElementId, `❌ Error: ${error.message}`, true);
+            }
+        }
+
+        // Matrix operations
+        function addMatrices() {
+            try {
+                const matrixA = JSON.parse(document.getElementById('matrixA').value);
+                const matrixB = JSON.parse(document.getElementById('matrixB').value);
+                makeRequest('/api/matrix/add', { matrix_a: matrixA, matrix_b: matrixB }, 'matrixResult');
+            } catch (error) {
+                showResult('matrixResult', '❌ Error: Formato JSON inválido en las matrices', true);
+            }
+        }
+
+        function multiplyMatrices() {
+            try {
+                const matrixA = JSON.parse(document.getElementById('matrixA').value);
+                const matrixB = JSON.parse(document.getElementById('matrixB').value);
+                makeRequest('/api/matrix/multiply', { matrix_a: matrixA, matrix_b: matrixB }, 'matrixResult');
+            } catch (error) {
+                showResult('matrixResult', '❌ Error: Formato JSON inválido en las matrices', true);
+            }
+        }
+
+        // Vector operations
+        function addVectors() {
+            const v1Mag = parseFloat(document.getElementById('v1Mag').value);
+            const v1Ang = parseFloat(document.getElementById('v1Ang').value);
+            const v2Mag = parseFloat(document.getElementById('v2Mag').value);
+            const v2Ang = parseFloat(document.getElementById('v2Ang').value);
+
+            const data = {
+                vector1: { magnitude: v1Mag, angle: v1Ang },
+                vector2: { magnitude: v2Mag, angle: v2Ang }
+            };
+
+            makeRequest('/api/vector/add', data, 'vectorResult');
+        }
+
+        function dotProduct() {
+            const v1Mag = parseFloat(document.getElementById('v1Mag').value);
+            const v1Ang = parseFloat(document.getElementById('v1Ang').value);
+            const v2Mag = parseFloat(document.getElementById('v2Mag').value);
+            const v2Ang = parseFloat(document.getElementById('v2Ang').value);
+
+            const data = {
+                vector1: { magnitude: v1Mag, angle: v1Ang },
+                vector2: { magnitude: v2Mag, angle: v2Ang }
+            };
+
+            makeRequest('/api/vector/dot', data, 'vectorResult');
+        }
+
+        // System operations
+        function solveCramer() {
+            try {
+                const matrixA = JSON.parse(document.getElementById('systemA').value);
+                const vectorB = JSON.parse(document.getElementById('systemB').value);
+                makeRequest('/api/system/cramer', { matrix_a: matrixA, vector_b: vectorB }, 'systemResult');
+            } catch (error) {
+                showResult('systemResult', '❌ Error: Formato JSON inválido', true);
+            }
+        }
+
+        function solveInverse() {
+            try {
+                const matrixA = JSON.parse(document.getElementById('systemA').value);
+                const vectorB = JSON.parse(document.getElementById('systemB').value);
+                makeRequest('/api/system/inverse', { matrix_a: matrixA, vector_b: vectorB }, 'systemResult');
+            } catch (error) {
+                showResult('systemResult', '❌ Error: Formato JSON inválido', true);
+            }
+        }
+
+        // Auto-test on page load
+        window.addEventListener('load', function() {
+            console.log('🎮 BALATRO Matrix Calculator Web Demo loaded!');
+            console.log('✅ Ready to test matrix, vector, and system operations');
+        });
+    </script>
+</body>
+</html>
